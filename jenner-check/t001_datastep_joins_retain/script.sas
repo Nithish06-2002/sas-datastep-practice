@@ -1,0 +1,167 @@
+/*=====================================================
+  SAS DATA STEP – COMPLETE FUNCTIONAL DEMO
+=====================================================*/
+
+/*------------------------------
+  1. CREATE BASE DATASETS
+------------------------------*/
+DATA AB;
+INPUT PTID PTNAME$ AGE;
+CARDS;
+101 Naresh 24
+102 Mahesh 27
+103 Suresh 28
+RUN;
+
+DATA AC;
+INPUT PTID PTNAME$ AGE;
+CARDS;
+101 Naresh 24
+102 Mahesh 27
+103 Suresh 28
+100 Krish 29
+RUN;
+
+PROC SORT DATA=AB; BY PTID; RUN;
+PROC SORT DATA=AC; BY PTID; RUN;
+
+/*------------------------------
+  2. JOINS USING IN=
+------------------------------*/
+
+/* INNER JOIN */
+DATA JOIN_INNER;
+MERGE AB(IN=X) AC(IN=Y);
+BY PTID;
+IF X AND Y;
+RUN;
+
+/* LEFT JOIN */
+DATA JOIN_LEFT;
+MERGE AB(IN=X) AC(IN=Y);
+BY PTID;
+IF X;
+RUN;
+
+/* RIGHT JOIN */
+DATA JOIN_RIGHT;
+MERGE AB(IN=X) AC(IN=Y);
+BY PTID;
+IF Y;
+RUN;
+
+/* FULL JOIN */
+DATA JOIN_FULL;
+MERGE AB(IN=X) AC(IN=Y);
+BY PTID;
+IF X OR Y;
+RUN;
+
+/* RIGHT ONLY */
+DATA JOIN_RIGHT_ONLY;
+MERGE AB(IN=X) AC(IN=Y);
+BY PTID;
+IF NOT X AND Y;
+RUN;
+
+/* SYMMETRIC DIFFERENCE */
+DATA JOIN_DIFF;
+MERGE AB(IN=X) AC(IN=Y);
+BY PTID;
+IF X NE Y;
+RUN;
+
+/*------------------------------
+  3. CONTROL STATEMENTS
+------------------------------*/
+DATA EMP;
+INPUT ID NAME$ SEX$ SAL;
+CARDS;
+101 John M 20000
+102 Smith M 30000
+103 Albert m 42000
+104 Suhan F 31000
+105 Anne F 34000
+RUN;
+
+/* IF condition */
+DATA EMP_MALE;
+SET EMP;
+IF SEX IN ('M','m');
+RUN;
+
+/* IF THEN ELSE */
+DATA EMP_LEVEL;
+SET EMP;
+IF SAL<=30000 THEN LEVEL='LOW';
+ELSE LEVEL='HIGH';
+RUN;
+
+/*------------------------------
+  4. LENGTH STATEMENT
+------------------------------*/
+DATA EMP_RATING;
+LENGTH RATING $8;
+SET EMP;
+IF SAL<=30000 THEN RATING='A++';
+ELSE RATING='A+++';
+RUN;
+
+/*------------------------------
+  5. MODIFY STATEMENT
+------------------------------*/
+DATA EMP;
+MODIFY EMP;
+IF SAL<25000 THEN SAL=25000;
+RUN;
+
+/*------------------------------
+  6. UPDATE STATEMENT
+------------------------------*/
+DATA BONUS;
+INPUT ID SAL;
+CARDS;
+103 45000
+105 36000
+RUN;
+
+PROC SORT DATA=EMP; BY ID; RUN;
+PROC SORT DATA=BONUS; BY ID; RUN;
+
+DATA EMP;
+UPDATE EMP BONUS;
+BY ID;
+RUN;
+
+/*------------------------------
+  7. RETAIN STATEMENT (LOCF)
+------------------------------*/
+DATA BP;
+INPUT SBP;
+CARDS;
+120
+125
+.
+130
+.
+RUN;
+
+DATA BP_CLEAN;
+SET BP;
+RETAIN NEWSBP;
+IF NOT MISSING(SBP) THEN NEWSBP=SBP;
+RUN;
+
+DATA BP_FINAL(RENAME=(NEWSBP=SBP));
+SET BP_CLEAN(DROP=SBP);
+RUN;
+
+/*------------------------------
+  8. DISPLAY RESULTS
+------------------------------*/
+PROC PRINT DATA=JOIN_INNER; TITLE 'INNER JOIN'; RUN;
+PROC PRINT DATA=JOIN_LEFT;  TITLE 'LEFT JOIN'; RUN;
+PROC PRINT DATA=JOIN_RIGHT; TITLE 'RIGHT JOIN'; RUN;
+PROC PRINT DATA=JOIN_FULL;  TITLE 'FULL JOIN'; RUN;
+PROC PRINT DATA=EMP_LEVEL;  TITLE 'EMPLOYEE LEVEL'; RUN;
+PROC PRINT DATA=BP_FINAL;   TITLE 'RETAIN EXAMPLE'; RUN;

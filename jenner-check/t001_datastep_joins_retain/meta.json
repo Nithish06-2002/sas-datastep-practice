@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_datastep_joins_retain",
+  "source_file": "sas_complete_datastep_project.sas",
+  "source_blob_sha": "bf92abb3e8375da5ed70248fe6306cb85e85060e",
+  "source_commit": "55029d13e2480f31593953a95465ebee86ff48b9",
+  "notes": "Full DATA step tutorial: MERGE with IN= for six join flavors (inner/left/right/full/right-only/symmetric-diff), IF/IF-THEN-ELSE control, LENGTH, MODIFY, UPDATE with BY, and RETAIN for LOCF carry-forward of missing SBP; all data is inline CARDS so the script ships byte-identical, paired only with an obs-cap autoexec. Runs clean: status ok, exit 0, no parse/runtime warnings; joins and RETAIN LOCF produce expected rows."
+}

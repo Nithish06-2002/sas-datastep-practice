@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-07-14T14:11:00Z",
+  "_captured_run_id": "r_9b57d8b5ff7c4a54827461afc11159ac",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote JOIN_INNER (3 rows, 3 columns).",
+    "NOTE: Wrote JOIN_FULL (4 rows, 3 columns).",
+    "NOTE: The data set EMP has been updated. There were 5 observations rewritten, 0 observations added and 0 observations deleted.",
+    "NOTE: Wrote BP_FINAL (5 rows, 1 columns)."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
