@@ -1,0 +1,49 @@
+                                                       INNER JOIN
+
+  Obs  PTID  PTNAME  AGE
+    1   101  Naresh   24
+    2   102  Mahesh   27
+    3   103  Suresh   28
+
+                                                       LEFT JOIN
+
+  Obs  PTID  PTNAME  AGE
+    1   101  Naresh   24
+    2   102  Mahesh   27
+    3   103  Suresh   28
+
+                                                       RIGHT JOIN
+
+  Obs  PTID  PTNAME  AGE
+    1   100  Krish    29
+    2   101  Naresh   24
+    3   102  Mahesh   27
+    4   103  Suresh   28
+
+                                                       FULL JOIN
+
+  Obs  PTID  PTNAME  AGE
+    1   100  Krish    29
+    2   101  Naresh   24
+    3   102  Mahesh   27
+    4   103  Suresh   28
+
+                                                     EMPLOYEE LEVEL
+
+  Obs   ID    NAME  SEX    SAL  LEVEL
+    1  101  John    M    20000  LOW
+    2  102  Smith   M    30000  LOW
+    3  103  Albert  m    42000  HIGH
+    4  104  Suhan   F    31000  HIGH
+    5  105  Anne    F    34000  HIGH
+
+                                                     RETAIN EXAMPLE
+
+  Obs  SBP
+    1  120
+    2  125
+    3  125
+    4  130
+    5  130
+
+
